@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="王南轶的个人学术主页">
+    <meta name="author" content="Nanyi Wang">
+    <link rel="alternate" hreflang="en" href="https://wnymagic.github.io/">
+    <link rel="alternate" hreflang="zh-CN" href="https://wnymagic.github.io/zh/">
+    <title>王南轶 - 个人主页</title>
+    <link rel="icon" href="../个人照片.jpg" type="image/jpeg">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --ink: #3f474d;
+            --muted: #6e777d;
+            --soft: #f7f9fa;
+            --line: #e4e8ea;
+            --link: #2d65a1;
+            --link-hover: #1e4777;
+            --accent: #d7653f;
+            --accent-soft: #fff2ed;
+            --sidebar-width: 235px;
+            --content-width: 900px;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: #fff;
+            font-family: "Trebuchet MS", Helvetica, sans-serif;
+            font-size: 16px;
+            line-height: 1.58;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a { color: var(--link); text-decoration: none; transition: color .2s ease, border-color .2s ease; }
+        a:hover { color: var(--link-hover); }
+        a:focus-visible, button:focus-visible { outline: 3px solid rgba(45, 101, 161, .28); outline-offset: 3px; }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(255, 255, 255, .94);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(12px);
+        }
+
+        .topbar-inner {
+            max-width: calc(var(--sidebar-width) + var(--content-width) + 72px);
+            min-height: 58px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            color: var(--ink);
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0;
+            white-space: nowrap;
+        }
+        .brand span { color: var(--link); font-weight: 400; }
+        .nav-links { display: flex; align-items: center; gap: 26px; margin: 0; padding: 0; list-style: none; }
+        .nav-links a {
+            position: relative;
+            display: block;
+            padding: 18px 0 16px;
+            color: var(--muted);
+            font-size: 15px;
+            font-weight: 700;
+        }
+        .nav-links a::after {
+            position: absolute;
+            right: 0;
+            bottom: -1px;
+            left: 0;
+            height: 2px;
+            background: var(--link);
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .2s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+        .nav-links a.active::after { transform: scaleX(1); }
+        .menu-toggle {
+            display: none;
+            width: 40px;
+            height: 36px;
+            padding: 7px;
+            color: var(--ink);
+            background: transparent;
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .menu-toggle span { display: block; width: 22px; height: 2px; margin: 4px auto; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+        .menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+        .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+        .menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+        .site-shell {
+            width: min(calc(100% - 64px), calc(var(--sidebar-width) + var(--content-width) + 72px));
+            margin: 0 auto;
+            padding: 48px 0 72px;
+            display: grid;
+            grid-template-columns: var(--sidebar-width) minmax(0, var(--content-width));
+            gap: 72px;
+            align-items: start;
+        }
+
+        .sidebar { position: sticky; top: 88px; }
+        .portrait-frame {
+            position: relative;
+            width: 100%;
+            max-width: 210px;
+            margin-bottom: 24px;
+            padding: 6px;
+            border: 1px solid #dfe4e7;
+            border-radius: 16px;
+            background: #fff;
+        }
+        .portrait-frame::after {
+            position: absolute;
+            inset: 12px -6px -7px 12px;
+            z-index: -1;
+            border: 1px solid #dfe4e7;
+            border-radius: 16px;
+            content: "";
+        }
+        .portrait-frame img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
+        .sidebar h2 { margin: 0 0 10px; color: var(--ink); font-size: 21px; line-height: 1.22; }
+        .sidebar .role { margin: 0 0 24px; color: var(--muted); font-size: 15px; line-height: 1.55; }
+        .role-block { display: block; }
+        .role-block + .role-block { margin-top: 12px; }
+        .role-block strong { color: var(--ink); font-weight: 700; }
+        .sidebar-meta { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+        .sidebar-meta a, .sidebar-meta li { display: flex; align-items: flex-start; gap: 9px; color: var(--ink); font-size: 14px; line-height: 1.35; }
+        .sidebar-meta a:hover { color: var(--link); }
+        .sidebar-meta svg { flex: 0 0 15px; width: 15px; height: 15px; margin-top: 2px; color: var(--link); stroke-width: 1.8; }
+
+        main { min-width: 0; }
+        section { scroll-margin-top: 88px; }
+        .intro { padding-bottom: 32px; border-bottom: 1px solid var(--line); }
+        .eyebrow { margin: 0 0 8px; color: var(--link); font-size: 13px; font-weight: 700; letter-spacing: 0; }
+        h1 { margin: 0 0 18px; color: var(--ink); font-size: 43px; line-height: 1.12; letter-spacing: 0; }
+        h1 .chinese { display: inline-block; color: var(--muted); font-size: .58em; font-weight: 400; letter-spacing: 0; white-space: nowrap; }
+        .lead { max-width: 790px; margin: 0; font-size: 18px; line-height: 1.7; }
+        .lead strong { color: var(--ink); }
+        .intro-links { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 22px; font-size: 14px; font-weight: 700; }
+        .intro-links a { display: inline-flex; align-items: center; gap: 7px; }
+        .intro-links svg { width: 15px; height: 15px; stroke-width: 1.9; }
+        .typing-line { min-height: 42px; margin: 25px 0 0; padding: 11px 0 9px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--ink); font-size: 23px; font-weight: 700; }
+        .typing-word { color: var(--link); }
+        .typing-cursor { display: inline-block; width: 2px; height: 1.05em; margin-left: 4px; vertical-align: -.12em; background: var(--link); animation: blink 1s step-end infinite; }
+
+        .section { padding-top: 42px; }
+        .section-heading { display: flex; align-items: center; gap: 12px; margin: 0 0 20px; padding-bottom: 10px; border-bottom: 1px solid var(--line); color: var(--ink); font-size: 21px; line-height: 1.2; letter-spacing: 0; }
+        .section-heading svg { width: 20px; height: 20px; color: var(--accent); stroke-width: 1.9; }
+        .section-heading .heading-mark { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); }
+        .section-heading.blue .heading-mark { background: #edf4fb; }
+        .section-heading.blue svg { color: var(--link); }
+        .section-heading.green .heading-mark { background: #edf8f3; }
+        .section-heading.green svg { color: #2f8a67; }
+        .section-heading.gold .heading-mark { background: #fff7e6; }
+        .section-heading.gold svg { color: #b47b15; }
+
+        .news-list, .award-list, .education-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+        .news-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 14px; align-items: start; }
+        .date { color: #7c858b; font-variant-numeric: tabular-nums; font-weight: 700; }
+        .news-item p { min-width: 0; margin: 0; color: var(--ink); font-size: 14px; line-height: 1.5; white-space: nowrap; }
+        .news-title { display: inline-block; width: min(250px, 38vw); max-width: 100%; overflow: hidden; color: var(--link); font-weight: 700; text-overflow: ellipsis; vertical-align: bottom; white-space: nowrap; }
+        .news-title.news-title-full { width: auto; max-width: none; overflow: visible; text-overflow: clip; }
+        .news-title[href]:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 2px; }
+        .news-document { margin-left: 7px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+        .news-list .news-item:nth-child(1) .news-title { width: min(175px, 28vw); }
+        .news-list .news-item:nth-child(2) .news-title { width: min(145px, 24vw); }
+        .news-list.is-collapsed .news-item:nth-child(n + 10) { display: none; }
+        .news-toggle, .pub-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 0; color: var(--link); background: transparent; border: 0; font: inherit; font-size: 14px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+        .news-toggle:hover, .pub-more:hover { color: #174f7f; }
+        .award-item p { margin: 0; }
+        .news-item + .news-item, .award-item + .award-item { padding-top: 8px; border-top: 1px solid #f2f4f5; }
+        .award-list, .education-list { gap: 0; }
+        .award-list .news-item, .education-list .news-item { grid-template-columns: 106px minmax(0, 1fr); gap: 26px; align-items: center; padding: 14px 0; }
+        .award-list .news-item:first-child, .education-list .news-item:first-child { padding-top: 0; }
+        .award-list .date, .education-list .date { color: var(--link); font-size: 15px; }
+        .award-list p { color: var(--ink); font-size: 17px; font-weight: 700; line-height: 1.45; }
+        .education-list p { color: var(--muted); font-size: 16px; line-height: 1.5; }
+        .education-list strong { color: var(--ink); font-size: 18px; }
+
+        .publication-tabs { display: flex; margin: 0 0 20px; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; }
+        .publication-tab { position: relative; flex: 1; min-height: 48px; padding: 12px 20px; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; cursor: pointer; transition: color .2s ease, background .2s ease, border-color .2s ease; }
+        .publication-tab:hover { color: var(--ink); }
+        .publication-tab.active { color: var(--link); background: #fff; border-bottom-color: #3b82f6; }
+        .pub-group[hidden] { display: none; }
+        .pub-group:not([hidden]) { animation: tab-in .28s ease both; }
+        .pub-list { display: grid; gap: 16px; }
+        .pub-item { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 7px; background: #fff; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+        .pub-item:hover { transform: translateY(-2px); border-color: #cbd8e2; box-shadow: 0 8px 22px rgba(45, 61, 71, .08); }
+        .pub-image { width: 235px; aspect-ratio: 16 / 9; align-self: start; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 0; border-radius: 2px; background: var(--soft); box-shadow: 0 2px 7px rgba(37, 46, 52, .18); }
+        .pub-image img { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+        .pub-image-placeholder { border: 1px dashed #d4dce1; background: #fafbfc; box-shadow: none; color: #99a2a8; font-size: 13px; font-weight: 700; }
+        .pub-title { display: block; margin: 0 0 6px; color: var(--link); font-size: 18px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+        .pub-title:hover { color: var(--link); }
+        .pub-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+        .pub-badge { display: inline-flex; align-items: center; min-height: 23px; padding: 3px 7px; border-radius: 3px; font-size: 11px; font-weight: 700; line-height: 1; }
+        .pub-badge svg { width: 11px; height: 11px; margin-right: 4px; stroke-width: 2; }
+        .role-first { color: #a64326; background: var(--accent-soft); }
+        .role-contributor { color: #69737a; background: #f1f3f4; }
+        .role-corresponding { color: #8a5411; background: #fff2d7; }
+        .impact-top { color: #205787; background: #eaf3fb; }
+        .impact-mid { color: #2c7358; background: #edf7f2; }
+        .impact-standard { color: #7a611f; background: #fff7e5; }
+        .pub-authors, .pub-venue { margin: 0 0 4px; font-size: 15px; line-height: 1.5; }
+        .pub-authors { color: var(--muted); }
+        .pub-venue { color: #7a8388; font-style: italic; }
+        .me-highlight { color: var(--ink); font-weight: 700; }
+
+        footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: #8a9297; font-size: 13px; }
+        .back-to-top { position: fixed; right: 24px; bottom: 24px; display: grid; width: 40px; height: 40px; place-items: center; color: #fff; background: var(--link); border: 0; border-radius: 50%; box-shadow: 0 8px 20px rgba(45, 101, 161, .24); cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+        .back-to-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .back-to-top svg { width: 18px; height: 18px; }
+
+        .reveal { opacity: 0; transform: translateY(16px); transition: opacity .65s ease, transform .65s ease; }
+        .reveal.is-visible { opacity: 1; transform: none; }
+        .intro.reveal { animation: intro .7s .08s both; }
+        @keyframes intro { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes blink { 50% { opacity: 0; } }
+        @keyframes tab-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+        @media (max-width: 900px) {
+            .site-shell { grid-template-columns: 1fr; gap: 34px; padding-top: 36px; }
+            .sidebar { position: static; display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 22px; align-items: start; }
+            .portrait-frame { grid-row: span 3; width: 150px; margin: 0; }
+            .sidebar h2 { padding-top: 4px; }
+            .sidebar-meta { grid-column: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 15px; }
+        }
+        @media (max-width: 640px) {
+            body { font-size: 15px; }
+            .topbar-inner { min-height: 54px; padding: 0 20px; }
+            .brand { font-size: 14px; }
+            .menu-toggle { display: block; }
+            .nav-links { position: absolute; top: 54px; right: 20px; left: 20px; display: none; padding: 10px 16px; background: #fff; border: 1px solid var(--line); box-shadow: 0 12px 28px rgba(40, 50, 55, .08); }
+            .nav-links.open { display: grid; gap: 0; }
+            .nav-links a { padding: 10px 0; }
+            .site-shell { width: min(calc(100% - 40px), var(--content-width)); padding: 30px 0 54px; }
+            .sidebar { grid-template-columns: 100px minmax(0, 1fr); column-gap: 16px; }
+            .portrait-frame { width: 100px; padding: 4px; border-radius: 12px; }
+            .portrait-frame::after { inset: 8px -4px -5px 8px; border-radius: 12px; }
+            .portrait-frame img { border-radius: 8px; }
+            .sidebar h2 { font-size: 18px; }
+            .sidebar .role { margin-bottom: 15px; font-size: 13px; }
+            .sidebar-meta { grid-template-columns: 1fr; }
+            .sidebar-meta a, .sidebar-meta li { font-size: 13px; }
+            h1 { font-size: 31px; }
+            .lead { font-size: 16px; line-height: 1.7; }
+            .typing-line { font-size: 20px; }
+            .section { padding-top: 32px; }
+            .section-heading { font-size: 18px; }
+            .news-item { grid-template-columns: 64px minmax(0, 1fr); gap: 9px; }
+            .news-item p { font-size: 15px; white-space: normal; }
+            .news-title { width: min(165px, 100%); }
+            .award-list .news-item, .education-list .news-item { grid-template-columns: 82px minmax(0, 1fr); gap: 12px; padding: 12px 0; }
+            .award-list p { font-size: 15px; }
+            .education-list p { font-size: 15px; }
+            .education-list strong { font-size: 16px; }
+            .pub-item { grid-template-columns: 1fr; gap: 12px; }
+            .pub-image { width: 100%; }
+            .pub-title { font-size: 17px; }
+            .publication-tab { min-height: 52px; padding: 11px 8px; font-size: 15px; }
+            .back-to-top { right: 18px; bottom: 18px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+            .reveal { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="topbar" aria-label="主导航">
+        <div class="topbar-inner">
+            <a class="brand" href="#top">王南轶</a>
+            <button class="menu-toggle" type="button" aria-label="切换导航" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a class="active" href="#top">主页</a></li>
+                <li><a href="#news">动态</a></li>
+                <li><a href="#publications">论文</a></li>
+                <li><a href="#awards">获奖</a></li>
+                <li><a href="#education">教育</a></li>
+                <li><a href="../">English</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="site-shell" id="top">
+        <aside class="sidebar reveal is-visible" aria-label="个人资料">
+            <div class="portrait-frame"><img src="../个人照片.jpg" alt="王南轶肖像"></div>
+            <h2>王南轶</h2>
+            <p class="role"><span class="role-block">工业设计博士候选人<br><strong>北京理工大学</strong></span><span class="role-block">计算机科学 CSC 联合培养博士生<br><strong>南洋理工大学</strong></span></p>
+            <ul class="sidebar-meta">
+                <li><i data-lucide="map-pin"></i><span>北京，中国 / 新加坡</span></li>
+                <li><a href="mailto:magicwong@bit.edu.cn"><i data-lucide="mail"></i><span>magicwong@bit.edu.cn</span></a></li>
+                <li><a href="https://scholar.google.com/citations?user=Ig2qcRYAAAAJ" target="_blank" rel="noreferrer"><i data-lucide="graduation-cap"></i><span>谷歌学术</span></a></li>
+                <li><a href="https://github.com/wnymagic" target="_blank" rel="noreferrer"><i data-lucide="code-2"></i><span>GitHub</span></a></li>
+            </ul>
+        </aside>
+
+        <main>
+            <section class="intro reveal" id="about">
+                <p class="eyebrow">人机交互 / 设计研究</p>
+                <h1>你好，我是王南轶</h1>
+                <p class="lead">我目前是<strong>北京理工大学</strong>工业设计系博士研究生，同时是<strong>南洋理工大学</strong>计算机科学 CSC 公派联合培养博士生。我的研究聚焦于<strong>人机交互</strong>与<strong>智能设计</strong>的交叉领域，致力于开发多模态 HCI/HRI 系统和心理生理计算模型，构建更具同理心、适应性和智能化的交互体验。</p>
+                <div class="intro-links">
+                    <a href="https://scholar.google.com/citations?user=Ig2qcRYAAAAJ" target="_blank" rel="noreferrer"><i data-lucide="book-open"></i> 科研主页</a>
+                    <a href="mailto:magicwong@bit.edu.cn"><i data-lucide="send"></i> 联系我</a>
+                </div>
+                <p class="typing-line" aria-label="生活兴趣"><span>我喜欢 </span><span class="typing-word" id="typing-word">表演魔术</span><span class="typing-cursor" aria-hidden="true"></span></p>
+            </section>
+
+            <section class="section reveal" id="news">
+                <h2 class="section-heading"><span class="heading-mark"><i data-lucide="flame"></i></span> 动态</h2>
+                <div class="news-list is-collapsed" id="news-list">
+                    <div class="news-item"><span class="date">2026.08</span><p>📜 <span class="news-title">“Interpretable fNIRS framework for ASD prediction…”</span>发表于 <i>IEEE Transactions on Affective Computing</i>。祝贺我的团队！<a class="news-document" href="https://ieeexplore.ieee.org/abstract/document/11600990" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2026.08</span><p>📜 <span class="news-title">“Neurocognitive responses to AI-generated content…”</span>发表于 <i>International Journal of Industrial Ergonomics</i>。祝贺我的团队！<a class="news-document" href="https://www.sciencedirect.com/science/article/pii/S0169814126001484" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2026.07</span><p>📜 <span class="news-title">“Kansei analysis of EV interiors…”</span>发表于 <i>Journal of Engineering Design</i>。祝贺我的团队！<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2026.2683730" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2026.04</span><p>🏆 <span class="news-title">“Texture AIxis”</span>荣获 <i>iF Design Award — Winner</i>。祝贺我的团队！</p></div>
+                    <div class="news-item"><span class="date">2026.04</span><p>📜 <span class="news-title">“Bamboo weaving product design…”</span>发表于 <i>Journal of Engineering Design</i>。祝贺我的团队！<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2025.2500860" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2026.01</span><p>🏆 <span class="news-title news-title-full">“2025 全国高被引学者 TOP 5%”</span>获中国知网认定。祝贺我的团队！<a class="news-document" href="../cnki-highly-cited-scholar-top5-2025.pdf" target="_blank" rel="noreferrer">[证书 PDF]</a></p></div>
+                    <div class="news-item"><span class="date">2025.05</span><p>📜 <span class="news-title">“Information widgets and time perception…”</span>发表于 <i>CHI 2025</i>。祝贺我的团队！<a class="news-document" href="https://dl.acm.org/doi/full/10.1145/3758871.3758894" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2025.03</span><p>📜 <span class="news-title">“Kansei engineering with GA-CNN…”</span>发表于 <i>Journal of Engineering Design</i>。祝贺我的团队！<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2025.2564621" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2025.02</span><p>📜 <span class="news-title">“Traditional pattern innovation…”</span>发表于 <i>npj Heritage Science</i>。祝贺我的团队！<a class="news-document" href="https://www.nature.com/articles/s40494-025-01977-4" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2025.01</span><p>📜 <span class="news-title">“Affective social robot design…”</span>发表于 <i>Journal of Engineering Design</i>。祝贺我的团队！<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2024.2415830" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2025.01</span><p>📜 <span class="news-title">“TRIZ vs. brainstorming…”</span>发表于 <i>AI EDAM</i>。祝贺我的团队！<a class="news-document" href="https://www.cambridge.org/core/journals/ai-edam/article/comparing-triz-and-brainstorming-in-humanagent-design-collaboration-effects-on-cognitive-processes-and-performance/6C9C84A5D1956B702F71AA7F7193D22C" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2024.11</span><p>📜 <span class="news-title">“Emotional values of bionic features…”</span>发表于 <i>Advanced Engineering Informatics</i>。祝贺我的团队！<a class="news-document" href="https://www.sciencedirect.com/science/article/pii/S1474034624006074" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2024.06</span><p>📜 <span class="news-title">“Intelligent cockpit emotional design…”</span>发表于 <i>Advanced Engineering Informatics</i>。祝贺我的团队！<a class="news-document" href="https://www.sciencedirect.com/science/article/pii/S1474034624002052" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                    <div class="news-item"><span class="date">2024.05</span><p>📜 <span class="news-title">“SweepEase exergaming desk…”</span>发表于 <i>Chinese CHI 2024</i>。祝贺我的团队！<a class="news-document" href="https://dl.acm.org/doi/full/10.1145/3758871.3758894" target="_blank" rel="noreferrer">[DOI 链接]</a></p></div>
+                </div>
+                <button class="news-toggle" type="button" aria-controls="news-list" aria-expanded="false">显示更多...</button>
+            </section>
+
+            <section class="section reveal" id="publications">
+                <h2 class="section-heading green"><span class="heading-mark"><i data-lucide="book-open"></i></span> 论文</h2>
+                <div class="publication-tabs" role="tablist" aria-label="论文分类">
+                    <button class="publication-tab active" id="publication-tab-sci" type="button" role="tab" aria-selected="true" aria-controls="publication-panel-sci">SCI论文</button>
+                    <button class="publication-tab" id="publication-tab-cn" type="button" role="tab" aria-selected="false" aria-controls="publication-panel-cn" tabindex="-1">中文核心论文</button>
+                </div>
+                <div class="pub-group" id="publication-panel-sci" role="tabpanel" aria-labelledby="publication-tab-sci">
+                    <div class="pub-list">
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../fnirs-asd-robot.jpg" alt="多模态社交机器人干预与 fNIRS 框架"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>第一作者</span><span class="pub-badge impact-top">影响因子 11.3 · Q1</span></div><a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/11600990" target="_blank" rel="noreferrer">An fNIRS-Based Interpretable Framework for Recognizing and Predicting Social-Emotional State in Children with ASD under Multimodal Social Robot Intervention</a><p class="pub-authors"><span class="me-highlight">N Wang</span>, X Ren, Z Li, W Tang, J Ren, R Yan, Z Wang, W Tang, W Chen</p><p class="pub-venue">IEEE Transactions on Affective Computing, Early Access, 1–18, 2026</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../lstm.png" alt="智能座舱研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>第一作者</span><span class="pub-badge impact-top">影响因子 11.5 · Q1</span></div><a class="pub-title" href="https://www.sciencedirect.com/science/article/pii/S1474034624002052" target="_blank" rel="noreferrer">Investigating emotional design of the intelligent cockpit based on visual sequence data and improved LSTM</a><p class="pub-authors"><span class="me-highlight">N Wang</span>, D Shi, Z Li, P Chen, X Ren</p><p class="pub-venue">Advanced Engineering Informatics 61, 102557, 2024</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../er.png" alt="教育服务机器人研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>第一作者</span><span class="pub-badge impact-top">影响因子 11.5 · Q1</span></div><a class="pub-title" href="https://www.sciencedirect.com/science/article/pii/S1474034624006074" target="_blank" rel="noreferrer">Understanding emotional values of bionic features for educational service robots: A cross-age examination using multi-modal data</a><p class="pub-authors"><span class="me-highlight">N Wang</span>, Z Li, D Shi, P Chen, X Ren</p><p class="pub-venue">Advanced Engineering Informatics 62, 102956, 2024</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../nev-kansei-design.jpg" alt="新能源汽车内饰意象分析研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>第一作者</span><span class="pub-badge impact-mid">影响因子 4.1 · Q1</span></div><a class="pub-title" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2026.2683730" target="_blank" rel="noreferrer">Kansei analysis for interior design of new energy vehicles: combining rough set theory, eye tracking, and improved gated recurrent unit</a><p class="pub-authors"><span class="me-highlight">N Wang</span>, X Tang, H Shen, H Tu</p><p class="pub-venue">Journal of Engineering Design, 1–42, 2026</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../fnirs-ai-cocreation.jpg" alt="人机共创与 fNIRS 研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>第一作者</span><span class="pub-badge impact-mid">影响因子 3.6 · Q1</span></div><a class="pub-title" href="https://www.sciencedirect.com/science/article/pii/S0169814126001484?fr=RR-9&amp;ref=pdf_download&amp;rr=a25e1f852be9ab62" target="_blank" rel="noreferrer">Neurocognitive and affective responses to narrative and divergent AI-generated content in human-AI co-creation: An fNIRS study</a><p class="pub-authors"><span class="me-highlight">N Wang</span>, Z Liang, X Ren, L Bu, S Ge, Z Li, D Shi</p><p class="pub-venue">International Journal of Industrial Ergonomics 115, 104025, 2026</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../宝箱花纹.png" alt="传统纹样创新研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-corresponding"><i data-lucide="mail"></i>通讯作者</span><span class="pub-badge impact-mid">影响因子 5.2 · Q1</span></div><a class="pub-title" href="https://www.nature.com/articles/s40494-025-01977-4" target="_blank" rel="noreferrer">Exploring dual pathways for traditional pattern innovation: shape grammar and diffusion models</a><p class="pub-authors">T Xiong, <span class="me-highlight">N Wang*</span></p><p class="pub-venue">npj Heritage Science 13 (1), 639, 2025</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../竹编.png" alt="竹编产品研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-contributor">参与作者</span><span class="pub-badge impact-mid">影响因子 4.1 · Q1</span></div><a class="pub-title" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2025.2500860" target="_blank" rel="noreferrer">Sustainable design of bamboo weaving products based on style generative adversarial network and Grasshopper technology</a><p class="pub-authors">X Kang, <span class="me-highlight">N Wang</span></p><p class="pub-venue">Journal of Engineering Design 37 (2), 529-550, 2026</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../emotionrobot.png" alt="情感社交机器人研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-corresponding"><i data-lucide="mail"></i>通讯作者</span><span class="pub-badge impact-mid">影响因子 4.1 · Q1</span></div><a class="pub-title" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2024.2415830" target="_blank" rel="noreferrer">Combining style generative adversarial networks with particle swarm optimisation-support vector regression to design affective social robot for public health intervention</a><p class="pub-authors">X Ren, <span class="me-highlight">N Wang*</span>, J Pan, L Bu</p><p class="pub-venue">Journal of Engineering Design 36 (1), 160-190, 2025</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../triz.png" alt="TRIZ 与头脑风暴研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-contributor">参与作者</span><span class="pub-badge impact-standard">影响因子 2.5 · Q2</span></div><a class="pub-title" href="https://www.cambridge.org/core/journals/ai-edam/article/comparing-triz-and-brainstorming-in-humanagent-design-collaboration-effects-on-cognitive-processes-and-performance/6C9C84A5D1956B702F71AA7F7193D22C" target="_blank" rel="noreferrer">Comparing TRIZ and brainstorming in human-agent design collaboration: Effects on cognitive processes and performance</a><p class="pub-authors">S Ge, S Huang, X Song, Y Sun, <span class="me-highlight">N Wang</span>, K Qi, X Zhao, J Li, Y Cui</p><p class="pub-venue">AI EDAM 39, e21, 2025</p></div>
+                    </article>
+                    <article class="pub-item">
+                        <div class="pub-image"><img src="../TIME.png" alt="信息组件研究"></div>
+                        <div><div class="pub-badges"><span class="pub-badge role-contributor">参与作者</span><span class="pub-badge impact-top">CHI 2025 · CCF-A</span></div><a class="pub-title" href="https://dl.acm.org/doi/full/10.1145/3758871.3758894" target="_blank" rel="noreferrer">Effects of information widgets on time perception during mentally demanding tasks</a><p class="pub-authors">Z Li, D Shi, Q Gao, Y Chen, <span class="me-highlight">N Wang</span>, X Ren</p><p class="pub-venue">Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, 2025</p></div>
+                    </article>
+                    </div>
+                    <a class="pub-more" href="https://scholar.google.com/citations?user=Ig2qcRYAAAAJ" target="_blank" rel="noreferrer">查看全部论文...</a>
+                </div>
+
+                <div class="pub-group" id="publication-panel-cn" role="tabpanel" aria-labelledby="publication-tab-cn" hidden>
+                    <div class="pub-list">
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="../中文1.png" alt="可伸缩式餐桌设计研究"></div>
+                            <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>第一作者</span><span class="pub-badge impact-standard">中文核心</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:LkGwnXOMwfcC" target="_blank" rel="noreferrer">基于 AHP/QFD/TRIZ 理论的可伸缩式餐桌设计</a><p class="pub-authors"><span class="me-highlight">王南轶</span>，石畅，魏阳阳，陈旭辉，胡毅轩</p><p class="pub-venue">包装工程 44 (2), 90-100, 2023</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="../设计几何学.png" alt="设计几何学在家具设计中的研究与运用论文封面"></div>
+                            <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>第一作者</span><span class="pub-badge impact-standard">中文核心</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:WF5omc3nYNoC" target="_blank" rel="noreferrer">设计几何学在家具设计中的研究与运用</a><p class="pub-authors"><span class="me-highlight">王南轶</span>，傅雷，陈旭辉，熊兴福</p><p class="pub-venue">家具与室内装饰 29 (5), 31-35, 2022</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="../台灯.png" alt="基于 Kano 模型与 TRIZ 理论的台灯创新设计研究论文封面"></div>
+                            <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>第一作者</span><span class="pub-badge impact-standard">中文核心</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:ufrVoPGSRksC" target="_blank" rel="noreferrer">基于 Kano 模型与 TRIZ 理论的台灯创新设计研究</a><p class="pub-authors"><span class="me-highlight">王南轶</span>，傅雷，石畅</p><p class="pub-venue">机械设计 39 (S2), 221-226, 2022</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="../女书家具.png" alt="基于文化基因的江永女书文创家具意象设计研究论文封面"></div>
+                            <div><div class="pub-badges"><span class="pub-badge role-contributor">参与作者</span><span class="pub-badge impact-standard">中文核心</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:hqOjcs7Dif8C" target="_blank" rel="noreferrer">基于文化基因的江永女书文创家具意象设计研究</a><p class="pub-authors">熊婷婷，<span class="me-highlight">王南轶</span>，邱璟</p><p class="pub-venue">林产工业 61 (11), 68-72, 2024</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="../文献计量.png" alt="基于文献计量学的北京中轴线传统工艺活化利用知识图谱分析论文封面"></div>
+                            <div><div class="pub-badges"><span class="pub-badge role-contributor">参与作者</span><span class="pub-badge impact-standard">中文核心</span></div><a class="pub-title" href="https://kns.cnki.net/kcms2/article/abstract?v=nNhQY13CyvVK2azvFINwrJ6GPECGxs3Yyn2pHL7rEg_33iGz_vzF-I9-SsfOH4Iya3KM37xc0hqOtcyjZ5GwSk-op3F4295eehSYnyHVp7MgPQeb4ZWOyRQMiKnWtNMEBEIF_C20Bk2AkGXPDwBeuEC_AIpnHrhHyGRYH0RfCc38sXoZN1Hajw==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noreferrer">基于文献计量学的北京中轴线传统工艺活化利用知识图谱分析</a><p class="pub-authors">任熹培，<span class="me-highlight">王南轶</span>，王子一，孙铭阳，陈亦宸，赵阿丽</p><p class="pub-venue">家具与室内装饰 31 (8), 24-31, 2024</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="../明式家具.png" alt="基于感性工学的明式座椅造型意象设计论文封面"></div>
+                            <div><div class="pub-badges"><span class="pub-badge role-contributor">参与作者</span><span class="pub-badge impact-standard">中文核心</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:_FxGoFyzp5QC" target="_blank" rel="noreferrer">基于感性工学的明式座椅造型意象设计</a><p class="pub-authors">左文，<span class="me-highlight">王南轶</span>，张宗登</p><p class="pub-venue">林业工程学报 8 (3), 190-197, 2023</p></div>
+                        </article>
+                    </div>
+                    <a class="pub-more" href="https://kns.cnki.net/kcms2/author/detail?v=nNhQY13CyvUuxsTHAJWekZ9tfEF910aQ0HZXFdvAx1OQX9tJsvqfGC2mixKZ0dkAfOH1x6m8263ugvnYbrKesgMFu1vPEO-RKuC9VDVAT1ghWi5GdeDZZYSzKzLVZIcd0V8Vhj044nX_MBQJSAWtuSq39kWzH2w7&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noreferrer">访问知网个人主页...</a>
+                </div>
+            </section>
+
+                <section class="section reveal" id="awards">
+                    <h2 class="section-heading gold"><span class="heading-mark"><i data-lucide="award"></i></span> 获奖</h2>
+                    <div class="award-list">
+                        <div class="award-item news-item"><span class="date">2026</span><p>🏆 iF Design Award — 获奖</p></div>
+                        <div class="award-item news-item"><span class="date">2024</span><p>🏆 K-Design Award — 获奖</p></div>
+                        <div class="award-item news-item"><span class="date">2023</span><p>🏆 London International Creative Competition — 获奖</p></div>
+                        <div class="award-item news-item"><span class="date">2023</span><p>🏆 全国高校数字艺术设计大赛</p></div>
+                        <div class="award-item news-item"><span class="date">2022</span><p>🏆 Red Dot Award — 获奖</p></div>
+                        <div class="award-item news-item"><span class="date">2022</span><p>🏆 A' Design Award — 获奖</p></div>
+                        <div class="award-item news-item"><span class="date">2022</span><p>🏆 MUSE Design Awards — 银奖</p></div>
+                        <div class="award-item news-item"><span class="date">2022</span><p>🏆 International Busan Design Award — 银奖</p></div>
+                        <div class="award-item news-item"><span class="date">2022</span><p>🏆 米兰设计周全国赛区 — 三等奖</p></div>
+                        <div class="award-item news-item"><span class="date">2021</span><p>🏆 江西省工业设计大赛 — 铜奖</p></div>
+                        <div class="award-item news-item"><span class="date">2021</span><p>🏆 Hong Kong Global Design Awards — 优异奖</p></div>
+                    </div>
+                </section>
+
+                <section class="section reveal" id="education">
+                    <h2 class="section-heading blue"><span class="heading-mark"><i data-lucide="graduation-cap"></i></span> 教育经历</h2>
+                    <div class="education-list">
+                        <div class="news-item"><span class="date">2026 - 至今</span><p><strong>南洋理工大学</strong><br>计算机科学 CSC 联合培养博士生</p></div>
+                        <div class="news-item"><span class="date">2023 - 至今</span><p><strong>北京理工大学</strong><br>工业设计博士候选人</p></div>
+                        <div class="news-item"><span class="date">2020 - 2023</span><p><strong>南昌大学</strong><br>工业设计工程硕士</p></div>
+                        <div class="news-item"><span class="date">2015 - 2019</span><p><strong>四川农业大学</strong><br>产品设计学士</p></div>
+                    </div>
+                </section>
+
+            <footer>© 2026 王南轶 · 为有思想的交互与以人为本的设计而构建。</footer>
+        </main>
+    </div>
+
+    <button class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部"><i data-lucide="arrow-up"></i></button>
+
+    <script>
+        lucide.createIcons();
+
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        menuToggle.addEventListener('click', () => {
+            const open = menuToggle.getAttribute('aria-expanded') === 'true';
+            menuToggle.setAttribute('aria-expanded', String(!open));
+            navLinks.classList.toggle('open', !open);
+        });
+        navLinks.addEventListener('click', (event) => {
+            const link = event.target.closest('a');
+            if (!link) return;
+            menuToggle.setAttribute('aria-expanded', 'false');
+            navLinks.classList.remove('open');
+            const href = link.getAttribute('href');
+            if (window.innerWidth > 640 || !href.startsWith('#')) return;
+
+            const target = document.querySelector(href);
+            if (!target) return;
+            event.preventDefault();
+            window.requestAnimationFrame(() => {
+                const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+                target.scrollIntoView({ behavior, block: 'start' });
+                window.history.replaceState(null, '', href);
+            });
+        });
+
+        const newsList = document.querySelector('#news-list');
+        const newsToggle = document.querySelector('.news-toggle');
+        newsToggle.addEventListener('click', () => {
+            const expanded = newsToggle.getAttribute('aria-expanded') === 'true';
+            newsList.classList.toggle('is-collapsed', expanded);
+            newsToggle.setAttribute('aria-expanded', String(!expanded));
+            newsToggle.textContent = expanded ? '显示更多...' : '收起...';
+        });
+
+        const publicationTabs = [...document.querySelectorAll('.publication-tab')];
+        const publicationPanels = [...document.querySelectorAll('.pub-group')];
+        function activatePublicationTab(tab) {
+            const targetId = tab.getAttribute('aria-controls');
+            publicationTabs.forEach((item) => {
+                const active = item === tab;
+                item.classList.toggle('active', active);
+                item.setAttribute('aria-selected', String(active));
+                item.tabIndex = active ? 0 : -1;
+            });
+            publicationPanels.forEach((panel) => { panel.hidden = panel.id !== targetId; });
+        }
+        publicationTabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => activatePublicationTab(tab));
+            tab.addEventListener('keydown', (event) => {
+                if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                event.preventDefault();
+                let nextIndex = index;
+                if (event.key === 'ArrowLeft') nextIndex = (index - 1 + publicationTabs.length) % publicationTabs.length;
+                if (event.key === 'ArrowRight') nextIndex = (index + 1) % publicationTabs.length;
+                if (event.key === 'Home') nextIndex = 0;
+                if (event.key === 'End') nextIndex = publicationTabs.length - 1;
+                publicationTabs[nextIndex].focus();
+                activatePublicationTab(publicationTabs[nextIndex]);
+            });
+        });
+
+        const wordTarget = document.querySelector('#typing-word');
+        const words = ['表演魔术', '打乒乓球', '享受这个世界', '唱、跳、rap'];
+        let wordIndex = 0;
+        let charIndex = words[0].length;
+        let deleting = true;
+        function typeWord() {
+            const currentWord = words[wordIndex];
+            wordTarget.textContent = currentWord.slice(0, charIndex);
+            let delay = deleting ? 48 : 88;
+            if (deleting && charIndex > 0) charIndex -= 1;
+            else if (deleting) { deleting = false; wordIndex = (wordIndex + 1) % words.length; charIndex = 0; delay = 260; }
+            else if (charIndex < currentWord.length) charIndex += 1;
+            else { deleting = true; delay = 1450; }
+            window.setTimeout(typeWord, delay);
+        }
+        window.setTimeout(typeWord, 1500);
+
+        const revealItems = document.querySelectorAll('.reveal:not(.sidebar)');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) revealItems.forEach((item) => item.classList.add('is-visible'));
+        else {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+                });
+            }, { threshold: 0.04, rootMargin: '0px 0px -35px' });
+            revealItems.forEach((item) => revealObserver.observe(item));
+        }
+
+        const navAnchors = [...document.querySelectorAll('.nav-links a')];
+        const trackedSections = [...document.querySelectorAll('main section[id]')];
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const targetHref = entry.target.id === 'about' ? '#top' : `#${entry.target.id}`;
+                navAnchors.forEach((link) => link.classList.toggle('active', link.getAttribute('href') === targetHref));
+            });
+        }, { rootMargin: '-30% 0px -55% 0px', threshold: 0 });
+        trackedSections.forEach((section) => sectionObserver.observe(section));
+
+        const backToTop = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', () => backToTop.classList.toggle('visible', window.scrollY > 480), { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    </script>
+</body>
+</html>
