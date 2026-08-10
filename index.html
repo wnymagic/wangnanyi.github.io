@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Nanyi Wang's personal academic homepage">
     <meta name="author" content="Nanyi Wang">
+    <link rel="alternate" hreflang="en" href="https://wnymagic.github.io/">
+    <link rel="alternate" hreflang="zh-CN" href="https://wnymagic.github.io/zh/">
     <title>Nanyi Wang (王南轶) - Homepage</title>
     <link rel="icon" href="个人照片.jpg" type="image/jpeg">
     <script src="https://unpkg.com/lucide@latest"></script>
@@ -176,7 +178,11 @@
         .date { color: #7c858b; font-variant-numeric: tabular-nums; font-weight: 700; }
         .news-item p { min-width: 0; margin: 0; color: var(--ink); font-size: 14px; line-height: 1.5; white-space: nowrap; }
         .news-title { display: inline-block; width: min(250px, 38vw); max-width: 100%; overflow: hidden; color: var(--link); font-weight: 700; text-overflow: ellipsis; vertical-align: bottom; white-space: nowrap; }
-        .news-list .news-item:nth-child(2) .news-title { width: min(220px, 34vw); }
+        .news-title.news-title-full { width: auto; max-width: none; overflow: visible; text-overflow: clip; }
+        .news-title[href]:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 2px; }
+        .news-document { margin-left: 7px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+        .news-list .news-item:nth-child(1) .news-title { width: min(175px, 28vw); }
+        .news-list .news-item:nth-child(2) .news-title { width: min(145px, 24vw); }
         .news-list.is-collapsed .news-item:nth-child(n + 10) { display: none; }
         .news-toggle, .pub-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 0; color: var(--link); background: transparent; border: 0; font: inherit; font-size: 14px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
         .news-toggle:hover, .pub-more:hover { color: #174f7f; }
@@ -190,11 +196,18 @@
         .education-list p { color: var(--muted); font-size: 16px; line-height: 1.5; }
         .education-list strong { color: var(--ink); font-size: 18px; }
 
+        .publication-tabs { display: flex; margin: 0 0 20px; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; }
+        .publication-tab { position: relative; flex: 1; min-height: 48px; padding: 12px 20px; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; cursor: pointer; transition: color .2s ease, background .2s ease, border-color .2s ease; }
+        .publication-tab:hover { color: var(--ink); }
+        .publication-tab.active { color: var(--link); background: #fff; border-bottom-color: #3b82f6; }
+        .pub-group[hidden] { display: none; }
+        .pub-group:not([hidden]) { animation: tab-in .28s ease both; }
         .pub-list { display: grid; gap: 16px; }
         .pub-item { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 24px; padding: 18px; border: 1px solid var(--line); border-radius: 7px; background: #fff; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
         .pub-item:hover { transform: translateY(-2px); border-color: #cbd8e2; box-shadow: 0 8px 22px rgba(45, 61, 71, .08); }
         .pub-image { width: 235px; aspect-ratio: 16 / 9; align-self: start; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 0; border-radius: 2px; background: var(--soft); box-shadow: 0 2px 7px rgba(37, 46, 52, .18); }
         .pub-image img { display: block; width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+        .pub-image-placeholder { border: 1px dashed #d4dce1; background: #fafbfc; box-shadow: none; color: #99a2a8; font-size: 13px; font-weight: 700; }
         .pub-title { display: block; margin: 0 0 6px; color: var(--link); font-size: 18px; font-weight: 700; line-height: 1.4; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
         .pub-title:hover { color: var(--link); }
         .pub-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
@@ -221,6 +234,7 @@
         .intro.reveal { animation: intro .7s .08s both; }
         @keyframes intro { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes blink { 50% { opacity: 0; } }
+        @keyframes tab-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
         @media (max-width: 900px) {
             .site-shell { grid-template-columns: 1fr; gap: 34px; padding-top: 36px; }
@@ -261,6 +275,7 @@
             .pub-item { grid-template-columns: 1fr; gap: 12px; }
             .pub-image { width: 100%; }
             .pub-title { font-size: 17px; }
+            .publication-tab { min-height: 58px; padding: 10px 8px; font-size: 14px; }
             .back-to-top { right: 18px; bottom: 18px; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -283,6 +298,7 @@
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="#awards">Awards</a></li>
                 <li><a href="#education">Education</a></li>
+                <li><a href="zh/">中文</a></li>
             </ul>
         </div>
     </nav>
@@ -315,26 +331,32 @@
             <section class="section reveal" id="news">
                 <h2 class="section-heading"><span class="heading-mark"><i data-lucide="flame"></i></span> NEWS</h2>
                 <div class="news-list is-collapsed" id="news-list">
-                    <div class="news-item"><span class="date">2026.08</span><p>📜 <a class="news-title" href="https://ieeexplore.ieee.org/abstract/document/11600990" target="_blank" rel="noreferrer">“Interpretable fNIRS framework for ASD prediction…”</a> published in <i>IEEE Transactions on Affective Computing</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2026.08</span><p>📜 <a class="news-title" href="https://www.sciencedirect.com/science/article/pii/S0169814126001484?fr=RR-9&amp;ref=pdf_download&amp;rr=a25e1f852be9ab62" target="_blank" rel="noreferrer">“Neurocognitive responses to AI-generated content…”</a> published in <i>International Journal of Industrial Ergonomics</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2026.07</span><p>📜 <a class="news-title" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2026.2683730" target="_blank" rel="noreferrer">“Kansei analysis of EV interiors…”</a> published in <i>Journal of Engineering Design</i>. Congratulations to my team!</p></div>
+                    <div class="news-item"><span class="date">2026.08</span><p>📜 <span class="news-title">“Interpretable fNIRS framework for ASD prediction…”</span> published in <i>IEEE Transactions on Affective Computing</i>. Congratulations to my team!<a class="news-document" href="https://ieeexplore.ieee.org/abstract/document/11600990" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2026.08</span><p>📜 <span class="news-title">“Neurocognitive responses to AI-generated content…”</span> published in <i>International Journal of Industrial Ergonomics</i>. Congratulations to my team!<a class="news-document" href="https://www.sciencedirect.com/science/article/pii/S0169814126001484" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2026.07</span><p>📜 <span class="news-title">“Kansei analysis of EV interiors…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2026.2683730" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
                     <div class="news-item"><span class="date">2026.04</span><p>🏆 <span class="news-title">“Texture AIxis”</span> won the <i>iF Design Award — Winner</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2026.04</span><p>📜 <span class="news-title">“Bamboo weaving product design…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2025.05</span><p>📜 <span class="news-title">“Information widgets and time perception…”</span> published in <i>CHI 2025</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2025.03</span><p>📜 <span class="news-title">“Kansei engineering with GA-CNN…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2025.02</span><p>📜 <span class="news-title">“Traditional pattern innovation…”</span> published in <i>npj Heritage Science</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2025.01</span><p>📜 <span class="news-title">“Affective social robot design…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2025.01</span><p>📜 <span class="news-title">“TRIZ vs. brainstorming…”</span> published in <i>AI EDAM</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2024.11</span><p>📜 <span class="news-title">“Emotional values of bionic features…”</span> published in <i>Advanced Engineering Informatics</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2024.06</span><p>📜 <span class="news-title">“Intelligent cockpit emotional design…”</span> published in <i>Advanced Engineering Informatics</i>. Congratulations to my team!</p></div>
-                    <div class="news-item"><span class="date">2024.05</span><p>📜 <span class="news-title">“SweepEase exergaming desk…”</span> published in <i>Chinese CHI 2024</i>. Congratulations to my team!</p></div>
+                    <div class="news-item"><span class="date">2026.04</span><p>📜 <span class="news-title">“Bamboo weaving product design…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2025.2500860" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2026.01</span><p>🏆 <span class="news-title news-title-full">“2025 National Highly Cited Scholar — Top 5%”</span> recognized by CNKI. Congratulations to my team!<a class="news-document" href="cnki-highly-cited-scholar-top5-2025.pdf" target="_blank" rel="noreferrer">[Certificate PDF]</a></p></div>
+                    <div class="news-item"><span class="date">2025.05</span><p>📜 <span class="news-title">“Information widgets and time perception…”</span> published in <i>CHI 2025</i>. Congratulations to my team!<a class="news-document" href="https://dl.acm.org/doi/full/10.1145/3758871.3758894" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2025.03</span><p>📜 <span class="news-title">“Kansei engineering with GA-CNN…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2025.2564621" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2025.02</span><p>📜 <span class="news-title">“Traditional pattern innovation…”</span> published in <i>npj Heritage Science</i>. Congratulations to my team!<a class="news-document" href="https://www.nature.com/articles/s40494-025-01977-4" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2025.01</span><p>📜 <span class="news-title">“Affective social robot design…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2024.2415830" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2025.01</span><p>📜 <span class="news-title">“TRIZ vs. brainstorming…”</span> published in <i>AI EDAM</i>. Congratulations to my team!<a class="news-document" href="https://www.cambridge.org/core/journals/ai-edam/article/comparing-triz-and-brainstorming-in-humanagent-design-collaboration-effects-on-cognitive-processes-and-performance/6C9C84A5D1956B702F71AA7F7193D22C" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2024.11</span><p>📜 <span class="news-title">“Emotional values of bionic features…”</span> published in <i>Advanced Engineering Informatics</i>. Congratulations to my team!<a class="news-document" href="https://www.sciencedirect.com/science/article/pii/S1474034624006074" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2024.06</span><p>📜 <span class="news-title">“Intelligent cockpit emotional design…”</span> published in <i>Advanced Engineering Informatics</i>. Congratulations to my team!<a class="news-document" href="https://www.sciencedirect.com/science/article/pii/S1474034624002052" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
+                    <div class="news-item"><span class="date">2024.05</span><p>📜 <span class="news-title">“SweepEase exergaming desk…”</span> published in <i>Chinese CHI 2024</i>. Congratulations to my team!<a class="news-document" href="https://dl.acm.org/doi/full/10.1145/3758871.3758894" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
                 </div>
                 <button class="news-toggle" type="button" aria-controls="news-list" aria-expanded="false">Show more...</button>
             </section>
 
             <section class="section reveal" id="publications">
                 <h2 class="section-heading green"><span class="heading-mark"><i data-lucide="book-open"></i></span> PUBLICATIONS</h2>
-                <div class="pub-list">
+                <div class="publication-tabs" role="tablist" aria-label="Publication categories">
+                    <button class="publication-tab active" id="publication-tab-sci" type="button" role="tab" aria-selected="true" aria-controls="publication-panel-sci">SCI PUBLICATIONS</button>
+                    <button class="publication-tab" id="publication-tab-cn" type="button" role="tab" aria-selected="false" aria-controls="publication-panel-cn" tabindex="-1">CHINESE CORE JOURNAL PUBLICATIONS</button>
+                </div>
+                <div class="pub-group" id="publication-panel-sci" role="tabpanel" aria-labelledby="publication-tab-sci">
+                    <div class="pub-list">
                     <article class="pub-item">
                         <div class="pub-image"><img src="fnirs-asd-robot.jpg" alt="Multimodal social robot intervention and fNIRS framework"></div>
                         <div><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>FIRST AUTHOR</span><span class="pub-badge impact-top">JIF 11.3 · Q1</span></div><a class="pub-title" href="https://ieeexplore.ieee.org/abstract/document/11600990" target="_blank" rel="noreferrer">An fNIRS-Based Interpretable Framework for Recognizing and Predicting Social-Emotional State in Children with ASD under Multimodal Social Robot Intervention</a><p class="pub-authors"><span class="me-highlight">N Wang</span>, X Ren, Z Li, W Tang, J Ren, R Yan, Z Wang, W Tang, W Chen</p><p class="pub-venue">IEEE Transactions on Affective Computing, Early Access, 1–18, 2026</p></div>
@@ -375,8 +397,39 @@
                         <div class="pub-image"><img src="TIME.png" alt="Information widgets research"></div>
                         <div><div class="pub-badges"><span class="pub-badge role-contributor">CONTRIBUTING AUTHOR</span><span class="pub-badge impact-top">CHI 2025 · CCF-A</span></div><a class="pub-title" href="https://dl.acm.org/doi/full/10.1145/3758871.3758894" target="_blank" rel="noreferrer">Effects of information widgets on time perception during mentally demanding tasks</a><p class="pub-authors">Z Li, D Shi, Q Gao, Y Chen, <span class="me-highlight">N Wang</span>, X Ren</p><p class="pub-venue">Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems, 2025</p></div>
                     </article>
+                    </div>
+                    <a class="pub-more" href="https://scholar.google.com/citations?user=Ig2qcRYAAAAJ" target="_blank" rel="noreferrer">Access all publications...</a>
                 </div>
-                <a class="pub-more" href="https://scholar.google.com/citations?user=Ig2qcRYAAAAJ" target="_blank" rel="noreferrer">Access all publications...</a>
+
+                <div class="pub-group" id="publication-panel-cn" role="tabpanel" aria-labelledby="publication-tab-cn" hidden>
+                    <div class="pub-list">
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="中文1.png" alt="Retractable dining table design research"></div>
+                            <div lang="zh-CN"><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>FIRST AUTHOR</span><span class="pub-badge impact-standard">CHINESE CORE</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:LkGwnXOMwfcC" target="_blank" rel="noreferrer">基于 AHP/QFD/TRIZ 理论的可伸缩式餐桌设计</a><p class="pub-authors"><span class="me-highlight">王南轶</span>，石畅，魏阳阳，陈旭辉，胡毅轩</p><p class="pub-venue">包装工程 44 (2), 90-100, 2023</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="设计几何学.png" alt="设计几何学在家具设计中的研究与运用论文封面"></div>
+                            <div lang="zh-CN"><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>FIRST AUTHOR</span><span class="pub-badge impact-standard">CHINESE CORE</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:WF5omc3nYNoC" target="_blank" rel="noreferrer">设计几何学在家具设计中的研究与运用</a><p class="pub-authors"><span class="me-highlight">王南轶</span>，傅雷，陈旭辉，熊兴福</p><p class="pub-venue">家具与室内装饰 29 (5), 31-35, 2022</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="台灯.png" alt="基于 Kano 模型与 TRIZ 理论的台灯创新设计研究论文封面"></div>
+                            <div lang="zh-CN"><div class="pub-badges"><span class="pub-badge role-first"><i data-lucide="star"></i>FIRST AUTHOR</span><span class="pub-badge impact-standard">CHINESE CORE</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:ufrVoPGSRksC" target="_blank" rel="noreferrer">基于 Kano 模型与 TRIZ 理论的台灯创新设计研究</a><p class="pub-authors"><span class="me-highlight">王南轶</span>，傅雷，石畅</p><p class="pub-venue">机械设计 39 (S2), 221-226, 2022</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="女书家具.png" alt="基于文化基因的江永女书文创家具意象设计研究论文封面"></div>
+                            <div lang="zh-CN"><div class="pub-badges"><span class="pub-badge role-contributor">CONTRIBUTING AUTHOR</span><span class="pub-badge impact-standard">CHINESE CORE</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:hqOjcs7Dif8C" target="_blank" rel="noreferrer">基于文化基因的江永女书文创家具意象设计研究</a><p class="pub-authors">熊婷婷，<span class="me-highlight">王南轶</span>，邱璟</p><p class="pub-venue">林产工业 61 (11), 68-72, 2024</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="文献计量.png" alt="基于文献计量学的北京中轴线传统工艺活化利用知识图谱分析论文封面"></div>
+                            <div lang="zh-CN"><div class="pub-badges"><span class="pub-badge role-contributor">CONTRIBUTING AUTHOR</span><span class="pub-badge impact-standard">CHINESE CORE</span></div><a class="pub-title" href="https://kns.cnki.net/kcms2/article/abstract?v=nNhQY13CyvVK2azvFINwrJ6GPECGxs3Yyn2pHL7rEg_33iGz_vzF-I9-SsfOH4Iya3KM37xc0hqOtcyjZ5GwSk-op3F4295eehSYnyHVp7MgPQeb4ZWOyRQMiKnWtNMEBEIF_C20Bk2AkGXPDwBeuEC_AIpnHrhHyGRYH0RfCc38sXoZN1Hajw==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noreferrer">基于文献计量学的北京中轴线传统工艺活化利用知识图谱分析</a><p class="pub-authors">任熹培，<span class="me-highlight">王南轶</span>，王子一，孙铭阳，陈亦宸，赵阿丽</p><p class="pub-venue">家具与室内装饰 31 (8), 24-31, 2024</p></div>
+                        </article>
+                        <article class="pub-item">
+                            <div class="pub-image"><img src="明式家具.png" alt="基于感性工学的明式座椅造型意象设计论文封面"></div>
+                            <div lang="zh-CN"><div class="pub-badges"><span class="pub-badge role-contributor">CONTRIBUTING AUTHOR</span><span class="pub-badge impact-standard">CHINESE CORE</span></div><a class="pub-title" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=Ig2qcRYAAAAJ&amp;pagesize=100&amp;citation_for_view=Ig2qcRYAAAAJ:_FxGoFyzp5QC" target="_blank" rel="noreferrer">基于感性工学的明式座椅造型意象设计</a><p class="pub-authors">左文，<span class="me-highlight">王南轶</span>，张宗登</p><p class="pub-venue">林业工程学报 8 (3), 190-197, 2023</p></div>
+                        </article>
+                    </div>
+                    <a class="pub-more" href="https://kns.cnki.net/kcms2/author/detail?v=nNhQY13CyvUuxsTHAJWekZ9tfEF910aQ0HZXFdvAx1OQX9tJsvqfGC2mixKZ0dkAfOH1x6m8263ugvnYbrKesgMFu1vPEO-RKuC9VDVAT1ghWi5GdeDZZYSzKzLVZIcd0V8Vhj044nX_MBQJSAWtuSq39kWzH2w7&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noreferrer">View my CNKI profile...</a>
+                </div>
             </section>
 
                 <section class="section reveal" id="awards">
@@ -427,15 +480,16 @@
             if (!link) return;
             menuToggle.setAttribute('aria-expanded', 'false');
             navLinks.classList.remove('open');
-            if (window.innerWidth > 640) return;
+            const href = link.getAttribute('href');
+            if (window.innerWidth > 640 || !href.startsWith('#')) return;
 
-            const target = document.querySelector(link.getAttribute('href'));
+            const target = document.querySelector(href);
             if (!target) return;
             event.preventDefault();
             window.requestAnimationFrame(() => {
                 const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
                 target.scrollIntoView({ behavior, block: 'start' });
-                window.history.replaceState(null, '', link.getAttribute('href'));
+                window.history.replaceState(null, '', href);
             });
         });
 
@@ -446,6 +500,33 @@
             newsList.classList.toggle('is-collapsed', expanded);
             newsToggle.setAttribute('aria-expanded', String(!expanded));
             newsToggle.textContent = expanded ? 'Show more...' : 'Show less...';
+        });
+
+        const publicationTabs = [...document.querySelectorAll('.publication-tab')];
+        const publicationPanels = [...document.querySelectorAll('.pub-group')];
+        function activatePublicationTab(tab) {
+            const targetId = tab.getAttribute('aria-controls');
+            publicationTabs.forEach((item) => {
+                const active = item === tab;
+                item.classList.toggle('active', active);
+                item.setAttribute('aria-selected', String(active));
+                item.tabIndex = active ? 0 : -1;
+            });
+            publicationPanels.forEach((panel) => { panel.hidden = panel.id !== targetId; });
+        }
+        publicationTabs.forEach((tab, index) => {
+            tab.addEventListener('click', () => activatePublicationTab(tab));
+            tab.addEventListener('keydown', (event) => {
+                if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                event.preventDefault();
+                let nextIndex = index;
+                if (event.key === 'ArrowLeft') nextIndex = (index - 1 + publicationTabs.length) % publicationTabs.length;
+                if (event.key === 'ArrowRight') nextIndex = (index + 1) % publicationTabs.length;
+                if (event.key === 'Home') nextIndex = 0;
+                if (event.key === 'End') nextIndex = publicationTabs.length - 1;
+                publicationTabs[nextIndex].focus();
+                activatePublicationTab(publicationTabs[nextIndex]);
+            });
         });
 
         const wordTarget = document.querySelector('#typing-word');
@@ -473,7 +554,7 @@
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
                 });
-            }, { threshold: 0.12, rootMargin: '0px 0px -35px' });
+            }, { threshold: 0.04, rootMargin: '0px 0px -35px' });
             revealItems.forEach((item) => revealObserver.observe(item));
         }
 
