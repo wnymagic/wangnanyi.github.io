@@ -196,10 +196,12 @@
         .education-list p { color: var(--muted); font-size: 16px; line-height: 1.5; }
         .education-list strong { color: var(--ink); font-size: 18px; }
 
-        .publication-tabs { display: flex; margin: 0 0 20px; overflow: hidden; background: var(--soft); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; }
-        .publication-tab { position: relative; flex: 1; min-height: 48px; padding: 12px 20px; color: var(--muted); background: transparent; border: 0; border-bottom: 3px solid transparent; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; cursor: pointer; transition: color .2s ease, background .2s ease, border-color .2s ease; }
-        .publication-tab:hover { color: var(--ink); }
-        .publication-tab.active { color: var(--link); background: #fff; border-bottom-color: #3b82f6; }
+        .publication-tabs { display: flex; gap: 8px; margin: 0 0 20px; padding: 6px; overflow: hidden; background: #eef3f7; border: 1px solid #d6e0e7; border-radius: 7px; box-shadow: 0 2px 8px rgba(45, 61, 71, .06); }
+        .publication-tab { position: relative; flex: 1; min-height: 48px; padding: 12px 20px; color: #52616b; background: #fff; border: 1px solid #d5dfe6; border-radius: 5px; font: inherit; font-size: 16px; font-weight: 800; line-height: 1.3; cursor: pointer; transition: color .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+        .publication-tab:hover { color: var(--link); background: #f9fbfd; border-color: #aebfcd; }
+        .publication-tab:focus-visible { outline: 3px solid rgba(45, 101, 161, .24); outline-offset: 2px; }
+        .publication-tab.active { color: #fff; background: var(--link); border-color: var(--link); box-shadow: 0 3px 10px rgba(45, 101, 161, .24); }
+        .publication-tab.active:hover { color: #fff; background: var(--link-hover); border-color: var(--link-hover); transform: translateY(-1px); }
         .pub-group[hidden] { display: none; }
         .pub-group:not([hidden]) { animation: tab-in .28s ease both; }
         .pub-list { display: grid; gap: 16px; }
@@ -298,6 +300,7 @@
                 <li><a href="#publications">Publications</a></li>
                 <li><a href="#awards">Awards</a></li>
                 <li><a href="#education">Education</a></li>
+                <li><a href="magic/">Magic</a></li>
                 <li><a href="zh/">中文</a></li>
             </ul>
         </div>
@@ -334,7 +337,7 @@
                     <div class="news-item"><span class="date">2026.08</span><p>📜 <span class="news-title">“Interpretable fNIRS framework for ASD prediction…”</span> published in <i>IEEE Transactions on Affective Computing</i>. Congratulations to my team!<a class="news-document" href="https://ieeexplore.ieee.org/abstract/document/11600990" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
                     <div class="news-item"><span class="date">2026.08</span><p>📜 <span class="news-title">“Neurocognitive responses to AI-generated content…”</span> published in <i>International Journal of Industrial Ergonomics</i>. Congratulations to my team!<a class="news-document" href="https://www.sciencedirect.com/science/article/pii/S0169814126001484" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
                     <div class="news-item"><span class="date">2026.07</span><p>📜 <span class="news-title">“Kansei analysis of EV interiors…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2026.2683730" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
-                    <div class="news-item"><span class="date">2026.04</span><p>🏆 <span class="news-title">“Texture AIxis”</span> won the <i>iF Design Award — Winner</i>. Congratulations to my team!</p></div>
+                    <div class="news-item"><span class="date">2026.04</span><p>🏆 <span class="news-title">“Texture AIxis”</span> won the <i>iF Design Award — Winner</i>. Congratulations to my team!<a class="news-document" href="if-design-award-2026.pdf" target="_blank" rel="noreferrer">[Certificate PDF]</a></p></div>
                     <div class="news-item"><span class="date">2026.04</span><p>📜 <span class="news-title">“Bamboo weaving product design…”</span> published in <i>Journal of Engineering Design</i>. Congratulations to my team!<a class="news-document" href="https://www.tandfonline.com/doi/abs/10.1080/09544828.2025.2500860" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
                     <div class="news-item"><span class="date">2026.01</span><p>🏆 <span class="news-title news-title-full">“2025 National Highly Cited Scholar — Top 5%”</span> recognized by CNKI. Congratulations to my team!<a class="news-document" href="cnki-highly-cited-scholar-top5-2025.pdf" target="_blank" rel="noreferrer">[Certificate PDF]</a></p></div>
                     <div class="news-item"><span class="date">2025.05</span><p>📜 <span class="news-title">“Information widgets and time perception…”</span> published in <i>CHI 2025</i>. Congratulations to my team!<a class="news-document" href="https://dl.acm.org/doi/full/10.1145/3758871.3758894" target="_blank" rel="noreferrer">[DOI Link]</a></p></div>
